@@ -22,7 +22,8 @@ jobs:
           gh repo clone lichess-bot-devs/lichess-bot
           cp config.yml lichess-bot/config.yml
           mkdir -p lichess-bot/engines
-          gh release download 9.0-prerelease-20261124 -R Tors3/Triumviratus -p "*linux_avx2" -D lichess-bot/engines
+          gh release download $(gh release list -R Tors3/Triumviratus -L 1 --json tagName -q '.[0].tagName') -R Tors3/Triumviratus -p "*linux_avx2" -D lichess-bot/engines
+
 
           chmod +x lichess-bot/engines/Triumviratus_9.0_20261124_linux_avx2
           sed -i "s/YOUR_TOKEN/$LICHESS_TOKEN/g" lichess-bot/config.yml
