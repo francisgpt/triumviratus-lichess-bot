@@ -17,7 +17,7 @@ jobs:
       - name: Download lichess-bot
         run: |
           git clone https://github.com/lichess-bot-devs/lichess-bot.git
-					cp config.yml lichess-bot/config.yml
+		  cp config.yml lichess-bot/config.yml
 
       - name: Download Triumviratus 9.0 Linux engine
         run: |
