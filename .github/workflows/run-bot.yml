@@ -14,25 +14,17 @@ jobs:
       - name: Checkout config
         uses: actions/checkout@v4
 
-      - name: Download lichess-bot
+      - name: Setup bot and engine
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
         run: |
-          git clone https://github.com/lichess-bot-devs/lichess-bot.git
-		  cp config.yml lichess-bot/config.yml
-
-      - name: Download Triumviratus 9.0 Linux engine
-        run: |
+          gh repo clone lichess-bot-devs/lichess-bot
+          cp config.yml lichess-bot/config.yml
           mkdir -p lichess-bot/engines
           gh release download -R Tors3/Triumviratus -p "*linux_avx2" -D lichess-bot/engines
           chmod +x lichess-bot/engines/Triumviratus_9.0_20261124_linux_avx2
-
-      - name: Inject Lichess Token
-        env:
-          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
-        run: |
           sed -i "s/YOUR_TOKEN/$LICHESS_TOKEN/g" lichess-bot/config.yml
-
-      - name: Install Python dependencies and run bot
-        working-directory: lichess-bot
-        run: |
+          cd lichess-bot
           pip install -r requirements.txt
           python3 lichess-bot.py
